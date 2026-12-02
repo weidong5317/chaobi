@@ -19,9 +19,15 @@ workflows:
           zip -r ChaoBi-unsigned.ipa Payload
       - name: Upload IPA for direct download
         script: |
-          echo "Uploading IPA to temporary host (72h)..."
-          curl -s -F "reqtype=fileupload" -F "time=72h" -F "fileToUpload=@ChaoBi-unsigned.ipa" https://litterbox.catbox.moe/resources/internals/api.php
+          echo "=== Trying litterbox ==="
+          curl -s -F "reqtype=fileupload" -F "time=72h" -F "fileToUpload=@ChaoBi-unsigned.ipa" https://litterbox.catbox.moe/resources/internals/api.php || true
           echo ""
-          echo "===== IPA DOWNLOAD LINK IS ABOVE ====="
+          echo "=== Trying catbox ==="
+          curl -s -F "reqtype=fileupload" -F "fileToUpload=@ChaoBi-unsigned.ipa" https://catbox.moe/user/api.php || true
+          echo ""
+          echo "=== Trying tmpfiles ==="
+          curl -s -F "file=@ChaoBi-unsigned.ipa" https://tmpfiles.org/api/v1/upload || true
+          echo ""
+          echo "===== UPLOAD RESULTS ABOVE ====="
     artifacts:
       - ChaoBi-unsigned.ipa
