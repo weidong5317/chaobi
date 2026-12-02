@@ -8,10 +8,11 @@
 <title>炒币工作台</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html { background:#05080a; }
+  html { background:#05080a; overflow-x:hidden; }
   body {
     font-family:-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;
-    color:#e8f4f1; min-height:100vh; padding:14px 12px 40px;
+    color:#e8f4f1; min-height:100vh; width:100%; overflow-x:hidden; touch-action:pan-y; overscroll-behavior:none;
+    padding:calc(14px + env(safe-area-inset-top)) 12px 40px;
     background:
       radial-gradient(600px 300px at 15% -5%, rgba(52,245,197,.14), transparent 60%),
       radial-gradient(500px 260px at 90% 10%, rgba(64,140,255,.10), transparent 60%),
@@ -28,8 +29,8 @@
       6px 10px 24px rgba(0,0,0,.45), -4px -6px 18px rgba(140,255,225,.05), 0 0 22px rgba(52,245,197,.06);
     padding:14px;
   }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:stretch; }
-  .col { display:flex; flex-direction:column; gap:12px; }
+  .grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; align-items:stretch; }
+  .col { display:flex; flex-direction:column; gap:12px; min-width:0; }
   .lbl { font-size:11px; color:#8fb8ad; letter-spacing:.04em; }
   .val { font-size:16px; font-weight:600; }
   .up { color:#b6ff4d; } .down { color:#ff7d9c; } .teal { color:#5ff5cf; }
@@ -52,7 +53,7 @@
   .cell .lbl { margin-bottom:3px; }
   .cell .v1 { font-size:15px; font-weight:700; }
   .cell .v2 { font-size:12px; color:#9fc6ba; margin-top:1px; }
-  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  .row2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:9px; }
   .divider { height:1px; background:linear-gradient(90deg, transparent, rgba(140,255,225,.18), transparent); margin:11px 0; }
   .dot { width:8px; height:8px; border-radius:50%; background:#3dffb0; box-shadow:0 0 10px #3dffb0; display:inline-block; }
   .dot.stale { background:#ffcf5c; box-shadow:0 0 10px #ffcf5c; } .dot.dead { background:#ff5c7a; box-shadow:0 0 10px #ff5c7a; }
@@ -136,10 +137,10 @@
     <div style="display:flex; justify-content:space-between; align-items:baseline;">
       <span class="lbl">浮盈走势 · 近24h</span><span style="font-size:12px;">区间 <span class="mono" id="sparkchg">--</span></span>
     </div>
-    <canvas id="spark" height="64" style="margin-top:6px;"></canvas>
+    <canvas id="spark" height="64" style="margin-top:6px;width:100%;height:64px;display:block;flex:none;"></canvas>
     <div class="divider"></div>
     <div style="display:flex; justify-content:space-between;"><span class="lbl">小K线 · 15分</span><span class="lbl">开仓 <span class="mono" id="entrylbl">--</span></span></div>
-    <canvas id="mini" height="72" style="margin-top:6px;"></canvas>
+    <canvas id="mini" height="72" style="margin-top:6px;width:100%;height:72px;display:block;flex:none;"></canvas>
   </div>
 
   <div class="col">
@@ -226,7 +227,7 @@
       <div class="pill on" data-tf="15m">15分</div><div class="pill" data-tf="1H">1时</div><div class="pill" data-tf="4H">4时</div><div class="pill" data-tf="1D">1日</div>
     </div>
   </div>
-  <canvas id="big" height="210" style="margin-top:10px;"></canvas>
+  <canvas id="big" height="210" style="margin-top:10px;width:100%;height:210px;display:block;flex:none;"></canvas>
 </div>
 
 <!-- USDT 大卡 -->
@@ -396,14 +397,15 @@ function renderAssets(d) {
 
 // ---------- 画图 ----------
 function fitCanvas(cv) { const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio||1;
-  cv.width = r.width*dpr; cv.height = (parseFloat(cv.getAttribute("height"))||64)*dpr; cv.getContext("2d").setTransform(dpr,0,0,dpr,0,0);
-  return { ctx: cv.getContext("2d"), w: r.width, h: parseFloat(cv.getAttribute("height"))||64 }; }
+  const W = Math.max(1, Math.round(r.width)), H = Math.max(1, Math.round(r.height));
+  cv.width = W*dpr; cv.height = H*dpr; const ctx = cv.getContext("2d"); ctx.setTransform(dpr,0,0,dpr,0,0);
+  return { ctx, w: W, h: H }; }
 function drawSpark() {
   const cv = $("spark"); if (!cv || snaps.length < 2) { if (cv && snaps.length) $("sparkchg").textContent = "--"; return; }
   const { ctx, w, h } = fitCanvas(cv);
   const us = snaps.map(s=>s.u), mn = Math.min(...us), mx = Math.max(...us), rg = (mx-mn)||1;
   ctx.clearRect(0,0,w,h); ctx.beginPath();
-  snaps.forEach((s,i)=>{ const x = i/(snaps.length-1)*w, y = h-6-((s.u-mn)/rg)*(h-14); i?ctx.lineTo(x,y):ctx.moveTo(x,y); });
+  snaps.forEach((s,i)=>{ const x = i/(snaps.length-1)*w; let y = h-6-((s.u-mn)/rg)*(h-14); y = Math.max(3, Math.min(h-3, y)); i?ctx.lineTo(x,y):ctx.moveTo(x,y); });
   ctx.strokeStyle = "#b6ff4d"; ctx.lineWidth = 1.6; ctx.stroke();
   ctx.lineTo(w,h); ctx.lineTo(0,h); ctx.closePath();
   const g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,"rgba(182,255,77,.28)"); g.addColorStop(1,"rgba(182,255,77,0)");
