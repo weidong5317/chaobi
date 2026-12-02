@@ -1,0 +1,21 @@
+workflows:
+  ios-unsigned:
+    name: iOS Unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+      - name: Generate project
+        script: xcodegen generate
+      - name: Build unsigned
+        script: |
+          xcodebuild -project ChaoBi.xcodeproj -scheme ChaoBi -sdk iphoneos -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Package IPA
+        script: |
+          APP_PATH=$(find build -name "ChaoBi.app" -type d | head -1)
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -r ChaoBi-unsigned.ipa Payload
+    artifacts:
+      - ChaoBi-unsigned.ipa
