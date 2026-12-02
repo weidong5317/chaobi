@@ -17,5 +17,11 @@ workflows:
           mkdir -p Payload
           cp -R "$APP_PATH" Payload/
           zip -r ChaoBi-unsigned.ipa Payload
+      - name: Upload IPA for direct download
+        script: |
+          echo "Uploading IPA to temporary host (72h)..."
+          curl -s -F "reqtype=fileupload" -F "time=72h" -F "fileToUpload=@ChaoBi-unsigned.ipa" https://litterbox.catbox.moe/resources/internals/api.php
+          echo ""
+          echo "===== IPA DOWNLOAD LINK IS ABOVE ====="
     artifacts:
       - ChaoBi-unsigned.ipa
