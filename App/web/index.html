@@ -246,7 +246,7 @@
 </div>
 
 <p style="text-align:center; font-size:11px; color:#54766b; margin-top:16px; line-height:1.7;">
-  独立版 · 行情直连 OKX 公开接口（境内网络需 VPN）<br>持仓参数在「编辑」里修改，保存在本机
+  独立版 · 行情经 Cloudflare 中转（免 VPN）<br>持仓参数在「编辑」里修改，保存在本机
 </p>
 
 <!-- 编辑面板 -->
@@ -291,8 +291,18 @@ function setNum(id, v, d=2, prefix="") {
 }
 
 // ---------- 数据拉取 ----------
+const RELAY = "https://okx-relay.chenwd5317.workers.dev";
 const OKX = "https://www.okx.com";
-async function jget(url) { const r = await fetch(url); const j = await r.json(); if (j.code !== "0") throw new Error(j.msg||"api"); return j.data; }
+let base = RELAY;
+async function fetchJson(u) { const r = await fetch(u); return await r.json(); }
+async function jget(url) {
+  const path = url.slice(OKX.length);
+  let j;
+  try { j = await fetchJson(base + path); }
+  catch (e) { base = (base === RELAY) ? OKX : RELAY; j = await fetchJson(base + path); }
+  if (j.code !== "0") throw new Error(j.msg || "api");
+  return j.data;
+}
 async function fetchPrice() {
   try {
     const [mp, tk] = await Promise.all([
@@ -410,9 +420,20 @@ function drawSpark() {
   ctx.lineTo(w,h); ctx.lineTo(0,h); ctx.closePath();
   const g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,"rgba(182,255,77,.28)"); g.addColorStop(1,"rgba(182,255,77,0)");
   ctx.fillStyle = g; ctx.fill();
+  // 采样小点 + 末点呼吸光点
+  const step = Math.max(1, Math.floor(snaps.length/24));
+  ctx.fillStyle = "rgba(182,255,77,.7)";
+  snaps.forEach((s,i)=>{ if (i%step && i!==snaps.length-1) return; const x = i/(snaps.length-1)*(w-4)+1; let y = h-6-((s.u-mn)/rg)*(h-14); y = Math.max(3, Math.min(h-3, y)); ctx.beginPath(); ctx.arc(x,y,2,0,7); ctx.fill(); });
+  let ly = h-6-((us[us.length-1]-mn)/rg)*(h-14); ly = Math.max(3, Math.min(h-3, ly));
+  const pulse = (Date.now()%1400)/1400, hr = 5+pulse*5;
+  ctx.fillStyle = "rgba(182,255,77," + (0.30*(1-pulse)).toFixed(3) + ")";
+  ctx.beginPath(); ctx.arc(w-3,ly,hr,0,7); ctx.fill();
+  ctx.fillStyle = "#dcff9a"; ctx.shadowColor = "rgba(182,255,77,.9)"; ctx.shadowBlur = 8;
+  ctx.beginPath(); ctx.arc(w-3,ly,3,0,7); ctx.fill(); ctx.shadowBlur = 0;
   const chg = us[us.length-1]-us[0]; $("sparkchg").textContent = (chg>=0?"+":"") + chg.toFixed(2);
   $("sparkchg").style.color = chg>=0 ? "#b6ff4d" : "#ff7d9c";
 }
+setInterval(()=>{ if (snaps.length>1 && document.visibilityState==="visible") drawSpark(); }, 350);
 function drawCandles(cv, data, showEntry) {
   if (!cv || !data.length) return;
   const { ctx, w, h } = fitCanvas(cv);
