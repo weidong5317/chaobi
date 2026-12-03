@@ -8,23 +8,24 @@
 <title>炒币工作台</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("cb_theme")||"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
 <style>
+  @font-face { font-family:"JetBrains Mono"; font-style:normal; font-weight:400 800; font-display:swap; src:url(data:font/woff2;base64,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) format("woff2"); }
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html { background:#05080a; overflow-x:hidden; }
   body {
-    font-family:-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+    font-family:ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
     color:#e8f4f1; min-height:100vh; width:100%; overflow-x:hidden; touch-action:pan-y; overscroll-behavior:none;
     padding:calc(14px + env(safe-area-inset-top)) 12px 40px;
     background:
       radial-gradient(600px 300px at 15% -5%, rgba(52,245,197,.14), transparent 60%),
       radial-gradient(500px 260px at 90% 10%, rgba(64,140,255,.10), transparent 60%),
-      radial-gradient(700px 400px at 50% 110%, rgba(194,255,77,.06), transparent 60%),
+      radial-gradient(700px 400px at 50% 110%, rgba(61,255,176,.05), transparent 60%),
       linear-gradient(180deg,#070b0e,#04070a);
     background-attachment:fixed;
   }
-  .mono { font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+  .mono { font-family:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-variant-numeric:tabular-nums; letter-spacing:-0.01em; }
   .card {
     background:linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.028) 45%, rgba(120,255,220,.045));
-    border:1px solid rgba(160,255,230,.16); border-radius:26px;
+    border:1px solid rgba(160,255,230,.16); border-radius:28px;
     backdrop-filter:blur(18px) saturate(150%); -webkit-backdrop-filter:blur(18px) saturate(150%);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -12px 24px rgba(0,0,0,.35),
       6px 10px 24px rgba(0,0,0,.45), -4px -6px 18px rgba(140,255,225,.05), 0 0 22px rgba(52,245,197,.06);
@@ -34,8 +35,8 @@
   .col { display:flex; flex-direction:column; gap:9px; min-width:0; }
   .lbl { font-size:11px; color:#8fb8ad; letter-spacing:.04em; }
   .val { font-size:16px; font-weight:600; }
-  .up { color:#b6ff4d; } .down { color:#ff7d9c; } .teal { color:#5ff5cf; }
-  .glow-profit { color:#c2ff4d; text-shadow:0 0 18px rgba(178,255,60,.55), 0 0 42px rgba(178,255,60,.25); }
+  .up { color:#3dffb0; } .down { color:#ff7d9c; } .teal { color:#5ff5cf; }
+  .glow-profit { color:#4dffc3; text-shadow:0 0 18px rgba(61,255,176,.5), 0 0 42px rgba(61,255,176,.22); }
   .pill {
     border:1px solid rgba(160,255,230,.22); background:linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
     color:#aef7e2; border-radius:999px; padding:7px 0; font-size:13px; text-align:center; cursor:pointer;
@@ -45,7 +46,7 @@
   .pill:active { transform:scale(.95); box-shadow: inset 0 2px 8px rgba(0,0,0,.5); }
   .pill.on { background:linear-gradient(180deg, rgba(52,245,197,.28), rgba(52,245,197,.12)); color:#d9fff2; }
   .badge { display:inline-block; font-size:11px; padding:3px 8px; border-radius:8px; border:1px solid rgba(160,255,230,.25); color:#cfeee5; }
-  .badge.buy { background:#c2ff4d; color:#16210a; font-weight:700; border:none; box-shadow:0 0 14px rgba(194,255,77,.5); }
+  .badge.buy { background:#3dffb0; color:#0a2417; font-weight:700; border:none; box-shadow:0 0 14px rgba(61,255,176,.5); }
   .badge.gold { color:#ffd98a; border-color:rgba(255,217,138,.4); }
   .cell {
     background:rgba(255,255,255,.045); border:1px solid rgba(160,255,230,.10); border-radius:16px; padding:9px 10px;
@@ -81,17 +82,18 @@
   .row2 > div { min-width:0; }
   .fit { white-space:nowrap; }
   .chartwrap { position:relative; }
-  .scrublbl { position:absolute; pointer-events:none; background:rgba(10,20,16,.92); border:1px solid rgba(160,255,230,.3); color:#d9fff2; font-size:11px; padding:3px 8px; border-radius:999px; transform:translate(-50%,-115%); white-space:nowrap; display:none; z-index:5; font-family:ui-monospace,Menlo,monospace; }
+  .scrublbl { position:absolute; pointer-events:none; background:rgba(10,20,16,.92); border:1px solid rgba(160,255,230,.3); color:#d9fff2; font-size:11px; padding:3px 8px; border-radius:999px; transform:translate(-50%,-115%); white-space:nowrap; display:none; z-index:5; font-family:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace; font-variant-numeric:tabular-nums; }
   #pullind { position:fixed; top:calc(6px + env(safe-area-inset-top)); left:50%; transform:translate(-50%,-64px); background:rgba(10,20,16,.92); border:1px solid rgba(160,255,230,.3); color:#aef7e2; font-size:12px; padding:6px 14px; border-radius:999px; z-index:60; transition:transform .18s ease; pointer-events:none; }
   .burst { position:absolute; pointer-events:none; font-weight:800; z-index:6; }
+  #ringpct { font-family:"JetBrains Mono", ui-monospace, "SF Mono", monospace; }
   html[data-theme="light"] { background:#e9f2ed; }
-  html[data-theme="light"] body { color:#152720; background: radial-gradient(600px 300px at 15% -5%, rgba(52,200,160,.16), transparent 60%), radial-gradient(500px 260px at 90% 10%, rgba(64,140,255,.10), transparent 60%), radial-gradient(700px 400px at 50% 110%, rgba(140,200,20,.10), transparent 60%), linear-gradient(180deg,#f6faf8,#e9f2ed); }
+  html[data-theme="light"] body { color:#152720; background: radial-gradient(600px 300px at 15% -5%, rgba(52,200,160,.16), transparent 60%), radial-gradient(500px 260px at 90% 10%, rgba(64,140,255,.10), transparent 60%), radial-gradient(700px 400px at 50% 110%, rgba(52,200,160,.10), transparent 60%), linear-gradient(180deg,#f6faf8,#e9f2ed); }
   html[data-theme="light"] .card { background:linear-gradient(160deg, rgba(255,255,255,.78), rgba(255,255,255,.5) 45%, rgba(140,255,220,.10)); border-color:rgba(18,80,58,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 -12px 24px rgba(30,80,60,.05), 6px 10px 24px rgba(31,64,50,.13), -4px -6px 18px rgba(255,255,255,.55), 0 0 22px rgba(52,200,160,.05); }
   html[data-theme="light"] .lbl { color:#5f7f74; }
-  html[data-theme="light"] .up { color:#4d9a06; }
+  html[data-theme="light"] .up { color:#0a9d76; }
   html[data-theme="light"] .down { color:#e5486c; }
   html[data-theme="light"] .teal { color:#0a9d76; }
-  html[data-theme="light"] .glow-profit { color:#5da802; text-shadow:0 0 14px rgba(125,200,25,.35), 0 0 34px rgba(125,200,25,.15); }
+  html[data-theme="light"] .glow-profit { color:#0a9d76; text-shadow:0 0 14px rgba(10,157,118,.35), 0 0 34px rgba(10,157,118,.15); }
   html[data-theme="light"] .pill { border-color:rgba(18,80,58,.20); background:linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.45)); color:#17503c; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 2px 3px 8px rgba(31,64,50,.12); }
   html[data-theme="light"] .pill.on { background:linear-gradient(180deg, rgba(52,200,160,.34), rgba(52,200,160,.16)); color:#0b3d29; }
   html[data-theme="light"] .badge { border-color:rgba(18,80,58,.25); color:#33544a; }
@@ -126,7 +128,7 @@
   <div style="display:flex; justify-content:space-between; gap:10px;">
     <div style="min-width:0;">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <span style="font-size:20px; font-weight:800; letter-spacing:.02em;">ETHUSDT</span>
+        <span style="font-size:22px; font-weight:800; letter-spacing:.02em;">ETHUSDT</span>
         <span class="badge gold">永续</span>
         <span style="font-size:12px; color:#8fe8cd;"><span class="dot" id="livedot"></span> <span id="livetxt">实时</span> · <span id="ago">0</span> 秒前更新</span>
       </div>
@@ -151,7 +153,7 @@
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <span class="lbl" id="pnllbl">收益额 (USDT)</span><span style="font-size:10px; color:#5f8a7f;">PNL</span>
     </div>
-    <div class="mono glow-profit fit" id="pnl" style="font-size:31px; font-weight:800; margin-top:5px;">--</div>
+    <div class="mono glow-profit fit" id="pnl" style="font-size:clamp(25px,6.8vw,36px); font-weight:800; margin-top:5px;">--</div>
     <div class="mono up" id="roe" style="font-size:16px; font-weight:700;">--</div>
     <div class="divider"></div>
     <div style="display:flex; justify-content:space-between; font-size:13px;"><span style="color:#8fb8ad;">浮动收益</span><span class="mono" id="floatpnl">--</span></div>
@@ -160,8 +162,9 @@
     <div style="display:flex; gap:10px; align-items:center;">
       <svg width="80" height="80" viewBox="0 0 80 80">
         <circle cx="40" cy="40" r="33" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="8"/>
-        <circle id="ring" cx="40" cy="40" r="33" fill="none" stroke="#b6ff4d" stroke-width="8" stroke-linecap="round"
+        <circle id="ring" cx="40" cy="40" r="33" fill="none" stroke="#3dffb0" stroke-width="8" stroke-linecap="round"
           stroke-dasharray="207.3" stroke-dashoffset="180" transform="rotate(-90 40 40)" style="transition:stroke-dashoffset .9s ease, stroke .5s ease;"/>
+        <circle id="ringdot" cx="40" cy="7" r="4" fill="#ffb84d" style="filter:drop-shadow(0 0 4px rgba(255,184,77,.95)); transition:cx .9s ease, cy .9s ease, fill .5s ease;"/>
         <text id="ringpct" x="40" y="40" text-anchor="middle" fill="#ffe9a3" font-size="15" font-weight="700">--%</text>
         <text x="40" y="55" text-anchor="middle" fill="#8fb8ad" font-size="9">安全度</text>
       </svg>
@@ -177,6 +180,7 @@
       <span class="lbl">浮盈走势 · 近24h</span><span style="font-size:12px;">区间 <span class="mono" id="sparkchg">--</span></span>
     </div>
     <div class="chartwrap"><canvas id="spark" height="64" style="margin-top:6px;width:100%;height:64px;display:block;flex:none;"></canvas><div class="scrublbl" id="sparkLbl"></div></div>
+    <div style="display:flex; justify-content:space-between; font-size:10px; color:#5f8a7f; margin-top:3px;"><span id="sparkT0">--</span><span id="sparkT1">--</span></div>
     <div class="divider"></div>
     <div style="display:flex; justify-content:space-between;"><span class="lbl">小K线 · 15分</span><span class="lbl">开仓 <span class="mono" id="entrylbl">--</span></span></div>
     <div class="chartwrap"><canvas id="mini" height="72" style="margin-top:6px;width:100%;height:72px;display:block;flex:none;"></canvas><div class="scrublbl" id="miniLbl"></div></div>
@@ -219,12 +223,12 @@
       <div class="divider"></div>
       <div class="lbl" style="margin-bottom:8px;">当前价距关键价位</div>
       <div class="row2">
-        <div class="cell"><div class="lbl">距开仓价</div><div class="v1 mono" id="dEntry">--</div><div class="v2 mono" id="dEntryP">--</div></div>
-        <div class="cell"><div class="lbl">距强平价</div><div class="v1 mono" id="dLiq">--</div><div class="v2 mono" id="dLiqP">--</div></div>
+        <div class="cell"><div class="lbl">距开仓价</div><div class="v1 mono fit" id="dEntry">--</div><div class="v2 mono fit" id="dEntryP">--</div></div>
+        <div class="cell"><div class="lbl">距强平价</div><div class="v1 mono fit" id="dLiq">--</div><div class="v2 mono fit" id="dLiqP">--</div></div>
       </div>
       <div class="row2" style="margin-top:9px;">
-        <div class="cell"><div class="lbl">距阻力</div><div class="v1 mono" id="dRes">--</div><div class="v2 mono" id="dResP">--</div></div>
-        <div class="cell"><div class="lbl">距支撑</div><div class="v1 mono" id="dSup">--</div><div class="v2 mono" id="dSupP">--</div></div>
+        <div class="cell"><div class="lbl">距阻力</div><div class="v1 mono fit" id="dRes">--</div><div class="v2 mono fit" id="dResP">--</div></div>
+        <div class="cell"><div class="lbl">距支撑</div><div class="v1 mono fit" id="dSup">--</div><div class="v2 mono fit" id="dSupP">--</div></div>
       </div>
     </div>
   </div>
@@ -233,7 +237,7 @@
 <!-- 专家建议 -->
 <div class="card" id="expertcard" style="margin-top:9px;">
   <div style="display:flex; justify-content:space-between; align-items:center;">
-    <span style="font-size:14px; font-weight:700;">专家实时建议</span>
+    <span style="display:flex; align-items:center; gap:7px;"><span style="font-size:14px; font-weight:700;">专家实时建议</span><span class="dot"></span></span>
     <span style="font-size:11px; color:#8fb8ad;" id="experttrend">--</span>
   </div>
   <div style="display:flex; gap:10px; margin-top:10px; align-items:flex-start;">
@@ -271,16 +275,21 @@
 
 <!-- USDT 大卡 -->
 <div class="card" style="margin-top:9px;">
-  <div style="font-size:14px; font-weight:700;">USDT 资产</div>
+  <div style="display:flex; align-items:center; gap:9px;">
+    <span style="width:34px; height:34px; border-radius:50%; background:linear-gradient(160deg,#2fe8a8,#0aa47a); color:#04241a; font-weight:800; font-size:17px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 14px rgba(61,255,176,.35); flex:none;">₮</span>
+    <span style="font-size:16px; font-weight:800;">USDT</span><span style="font-size:12px; color:#8fb8ad;">资产</span>
+  </div>
+  <div class="lbl" style="margin-top:12px;">币种权益 (<span id="aEqUnit">USDT</span>)</div>
+  <div><span class="mono teal fit" id="aEquity" style="font-size:27px; font-weight:800; text-shadow:0 0 14px rgba(95,245,207,.45);">--</span></div>
   <div class="row2" style="grid-template-columns:1fr 1fr 1fr; margin-top:11px;">
-    <div><div class="lbl">币种权益</div><div class="mono val fit" id="aEquity">--</div></div>
     <div><div class="lbl">占用</div><div class="mono val fit" id="aOcc">--</div></div>
     <div><div class="lbl">可用</div><div class="mono val fit" id="aAvail">--</div></div>
+    <div><div class="lbl">余额</div><div class="mono val fit" id="aBal">--</div></div>
   </div>
   <div class="row2" style="grid-template-columns:1fr 1fr 1fr; margin-top:10px;">
     <div><div class="lbl">浮动收益</div><div class="mono val fit" id="aFloat">--</div></div>
     <div><div class="lbl">维持保证金率</div><div class="mono val fit" id="aMmr">--</div></div>
-    <div><div class="lbl">余额</div><div class="mono val fit" id="aBal">--</div></div>
+    <div><div class="lbl">当前杠杆</div><div class="mono val fit" id="aLev">20x</div></div>
   </div>
 </div>
 
@@ -322,11 +331,11 @@ let pos = Object.assign({}, DEF, JSON.parse(localStorage.getItem("cb_pos") || "{
 let snaps = JSON.parse(localStorage.getItem("cb_snaps") || "[]");
 let ccy = localStorage.getItem("cb_ccy") || "USDT";
 let fx = parseFloat(localStorage.getItem("cb_fx") || "6.68");
-let mark = null, prevMark = null, ticker = null, candles15 = [], bigCandles = [], tf = "15m";
+let mark = null, prevMark = null, ticker = null, candles15 = [], candles1h = [], bigCandles = [], tf = "15m";
 let lastOk = 0, lastSnapMin = -1;
 const anim = {};
 const isLight = () => document.documentElement.dataset.theme === "light";
-const C_UP = () => isLight() ? "#4d9a06" : "#b6ff4d";
+const C_UP = () => isLight() ? "#0a9d76" : "#3dffb0";
 const C_DN = () => isLight() ? "#e5486c" : "#ff7d9c";
 const C_WARN = () => isLight() ? "#b8860b" : "#ffcf5c";
 const AMT = v => ccy === "CNY" ? v * fx : v;
@@ -339,8 +348,10 @@ function fitEl(el) { if (el.dataset.base == null) el.dataset.base = parseFloat(g
   while (w && el.scrollWidth > w + 1 && s > 10 && g-- > 0) { s -= 1; el.style.fontSize = s + "px"; } }
 function fitAll() { document.querySelectorAll(".fit").forEach(fitEl); }
 
+let snap = false;
 function setNum(id, v, d=2, prefix="") {
   const el = $(id); if (!el) return;
+  if (snap) { el.textContent = prefix + fmt(v, d); anim[id] = v; if (el.classList && el.classList.contains("fit")) fitEl(el); return; }
   const from = anim[id] != null ? anim[id] : v, t0 = performance.now();
   cancelAnimationFrame(el._raf);
   const step = t => { const k = Math.min(1,(t-t0)/450), e = 1-Math.pow(1-k,3), cur = from+(v-from)*e;
@@ -370,6 +381,7 @@ async function fetchCandles(bar, limit) {
 async function fetchAllCandles() {
   try {
     candles15 = await fetchCandles("15m", 96);
+    try { candles1h = await fetchCandles("1H", 96); } catch(e) {}
     bigCandles = tf === "15m" ? candles15 : await fetchCandles(tf, 96);
     drawMini(); drawBig(); expert();
   } catch(e) {}
@@ -377,6 +389,16 @@ async function fetchAllCandles() {
 async function fetchFx() {
   try { const r = await fetch("https://open.er-api.com/v6/latest/USD"); const j = await r.json();
     if (j && j.rates && j.rates.CNY) { fx = j.rates.CNY; localStorage.setItem("cb_fx", String(fx)); renderAssets(); } } catch(e) {}
+}
+
+
+async function backfillSnaps() {
+  try { const ks = await fetchCandles("15m", 96);
+    const live = snaps.filter(x => Date.now() - x.t < 24*3600*1000);
+    const firstLive = live.length ? Math.min(...live.map(x=>x.t)) : Infinity;
+    const hist = ks.map(c => ({ t: c.t + 15*60000, u: (c.c - pos.entry) * pos.qty })).filter(x => x.t < firstLive - 60000);
+    if (hist.length) { snaps = hist.concat(live).sort((a,b)=>a.t-b.t); localStorage.setItem("cb_snaps", JSON.stringify(snaps)); }
+  } catch(e) {}
 }
 
 // ---------- 计算与渲染 ----------
@@ -388,7 +410,7 @@ function derived() {
   const avail = equity - pos.margin;
   const notional = mark * pos.qty;
   const safety = (mark - pos.liq) / mark * 100;
-  const mmr = equity / notional * 100;
+  const mmr = notional > 0 ? equity / (notional * 0.0045) : 0;
   return { upnl, roe, equity, avail, notional, safety, mmr };
 }
 function levels() {
@@ -420,12 +442,14 @@ function render() {
   $("realized").textContent = amtStr(pos.realized);
   const ring = $("ring"), C = 207.3, saf = Math.max(0, Math.min(100, d.safety));
   ring.style.strokeDashoffset = String(C * (1 - saf/100));
-  ring.style.stroke = d.safety < 8 ? "#ff5c7a" : (d.safety < 11 ? "#ffcf5c" : "#b6ff4d");
+  ring.style.stroke = d.safety < 8 ? "#ff5c7a" : (d.safety < 11 ? "#ffcf5c" : "#3dffb0");
   $("ringpct").textContent = d.safety.toFixed(1) + "%";
+  const rd = $("ringdot"), ra = (-90 + 3.6 * saf) * Math.PI / 180;
+  rd.setAttribute("cx", (40 + 33 * Math.cos(ra)).toFixed(1)); rd.setAttribute("cy", (40 + 33 * Math.sin(ra)).toFixed(1));
   $("liqdist").textContent = d.safety.toFixed(2) + "%";
-  $("liqprice").textContent = fmt(pos.liq, 1);
+  $("liqprice").textContent = fmt(pos.liq);
   setNum("notional", AMT(d.notional), 2, SYM()); $("margin").textContent = SYM() + fmt(AMT(pos.margin));
-  $("entry").textContent = fmt(pos.entry); $("liq2").textContent = fmt(pos.liq, 1);
+  $("entry").textContent = fmt(pos.entry); $("liq2").textContent = fmt(pos.liq);
   $("mmr").textContent = fmt(d.mmr) + "%";
   $("entrylbl").textContent = fmt(pos.entry);
   const lv = levels();
@@ -435,7 +459,8 @@ function render() {
   if (lv) { setD("dRes","dResP",(lv.R1-mark)/mark*100, lv.R1); setD("dSup","dSupP",(lv.S1-mark)/mark*100, lv.S1); }
   // USDT 大卡
   setNum("aEquity", AMT(d.equity), 2, SYM()); setNum("aOcc", AMT(pos.margin), 2, SYM()); setNum("aAvail", AMT(d.avail), 2, SYM());
-  $("aFloat").textContent = sgnAmt(d.upnl);
+  $("aFloat").textContent = sgnAmt(d.upnl); $("aFloat").style.color = d.upnl>=0 ? C_UP() : C_DN();
+  $("aEqUnit").textContent = ccy; $("aLev").textContent = pos.lev + "x";
   $("aMmr").textContent = fmt(d.mmr) + "%"; setNum("aBal", AMT(pos.balance), 2, SYM());
   renderAssets(d); fitAll();
   // 走势采样（每分钟一点）
@@ -465,46 +490,59 @@ function drawSpark() {
   ctx.clearRect(0,0,w,h); ctx.beginPath();
   const X = i => 4 + i/(snaps.length-1)*(w-8);
   snaps.forEach((s,i)=>{ const x = X(i); let y = h-6-((s.u-mn)/rg)*(h-14); y = Math.max(3, Math.min(h-3, y)); i?ctx.lineTo(x,y):ctx.moveTo(x,y); });
-  ctx.strokeStyle = isLight() ? "#6aa806" : "#b6ff4d"; ctx.lineWidth = 1.6; ctx.stroke();
+  ctx.strokeStyle = isLight() ? "#0aa47a" : "#3dffb0"; ctx.lineWidth = 1.6; ctx.stroke();
   ctx.lineTo(w,h); ctx.lineTo(0,h); ctx.closePath();
-  const g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,"rgba(182,255,77,.28)"); g.addColorStop(1,"rgba(182,255,77,0)");
+  const g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,"rgba(61,255,176,.28)"); g.addColorStop(1,"rgba(61,255,176,0)");
   ctx.fillStyle = g; ctx.fill();
   // 采样小点 + 末点呼吸光点
   const step = Math.max(1, Math.floor(snaps.length/24));
-  ctx.fillStyle = isLight() ? "rgba(106,168,6,.75)" : "rgba(182,255,77,.7)";
+  ctx.fillStyle = isLight() ? "rgba(10,164,122,.75)" : "rgba(61,255,176,.7)";
   snaps.forEach((s,i)=>{ if (i%step && i!==snaps.length-1) return; const x = X(i); let y = h-6-((s.u-mn)/rg)*(h-14); y = Math.max(3, Math.min(h-3, y)); ctx.beginPath(); ctx.arc(x,y,2,0,7); ctx.fill(); });
   let ly = h-6-((us[us.length-1]-mn)/rg)*(h-14); ly = Math.max(3, Math.min(h-3, ly));
   const pulse = (Date.now()%1400)/1400, hr = 5+pulse*5;
-  ctx.fillStyle = "rgba(182,255,77," + (0.30*(1-pulse)).toFixed(3) + ")";
+  ctx.fillStyle = "rgba(61,255,176," + (0.30*(1-pulse)).toFixed(3) + ")";
   ctx.beginPath(); ctx.arc(X(snaps.length-1),ly,hr,0,7); ctx.fill();
-  ctx.fillStyle = isLight() ? "#4d7c0f" : "#dcff9a"; ctx.shadowColor = isLight() ? "rgba(106,168,6,.8)" : "rgba(182,255,77,.9)"; ctx.shadowBlur = 8;
+  ctx.fillStyle = isLight() ? "#0a7a5c" : "#b8ffe4"; ctx.shadowColor = isLight() ? "rgba(10,164,122,.8)" : "rgba(61,255,176,.9)"; ctx.shadowBlur = 8;
   ctx.beginPath(); ctx.arc(X(snaps.length-1),ly,3,0,7); ctx.fill(); ctx.shadowBlur = 0;
   if (sparkScrub >= 0 && sparkScrub < snaps.length) { const i2 = sparkScrub; const x2 = X(i2); let y2 = h-6-((us[i2]-mn)/rg)*(h-14); y2 = Math.max(3, Math.min(h-3, y2));
     ctx.strokeStyle = "rgba(140,220,200,.6)"; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(x2,0); ctx.lineTo(x2,h); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = isLight() ? "#6aa806" : "#dcff9a"; ctx.beginPath(); ctx.arc(x2,y2,3.5,0,7); ctx.fill(); }
+    ctx.fillStyle = isLight() ? "#0aa47a" : "#b8ffe4"; ctx.beginPath(); ctx.arc(x2,y2,3.5,0,7); ctx.fill(); }
   const chg = us[us.length-1]-us[0]; $("sparkchg").textContent = sgnAmt(chg);
+  const hm2 = d2 => String(d2.getHours()).padStart(2,"0") + ":" + String(d2.getMinutes()).padStart(2,"0");
+  $("sparkT0").textContent = hm2(new Date(snaps[0].t)); $("sparkT1").textContent = hm2(new Date(snaps[snaps.length-1].t));
   $("sparkchg").style.color = chg>=0 ? C_UP() : C_DN();
 }
 setInterval(()=>{ if (snaps.length>1 && sparkScrub<0 && document.visibilityState==="visible") drawSpark(); }, 350);
-function drawCandles(cv, data, showEntry, hlIdx) {
+function drawCandles(cv, data, showEntry, hlIdx, rich) {
   if (!cv || !data.length) return;
   const { ctx, w, h } = fitCanvas(cv);
   let mn = Math.min(...data.map(c=>c.l)), mx = Math.max(...data.map(c=>c.h));
   if (showEntry) { mn = Math.min(mn, pos.entry); mx = Math.max(mx, pos.entry); }
-  const rg = (mx-mn)||1, bw = w/data.length, Y = v => 4 + (1-(v-mn)/rg)*(h-10);
+  const rg = (mx-mn)||1, bw = w/data.length, plotH = rich ? h - 38 : h, Y = v => 4 + (1-(v-mn)/rg)*(plotH-10);
   ctx.clearRect(0,0,w,h);
+  if (rich) { ctx.strokeStyle = "rgba(160,255,230,.06)"; ctx.lineWidth = 1;
+    [0.25, 0.5, 0.75].forEach(f => { ctx.beginPath(); ctx.moveTo(0, plotH*f); ctx.lineTo(w, plotH*f); ctx.stroke(); }); }
   data.forEach((c,i)=>{ const x = i*bw+bw/2, up = c.c>=c.o;
     if (hlIdx === i) { ctx.fillStyle = "rgba(140,220,200,.10)"; ctx.fillRect(i*bw, 0, bw, h); }
     ctx.strokeStyle = up ? (isLight() ? "#09a573" : "#2fe8a8") : (isLight() ? "#e5486c" : "#ff5c7a"); ctx.fillStyle = ctx.strokeStyle; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(x, Y(c.h)); ctx.lineTo(x, Y(c.l)); ctx.stroke();
     const bw2 = Math.max(2, bw*0.62), y1 = Y(Math.max(c.o,c.c)), y2 = Y(Math.min(c.o,c.c));
     ctx.fillRect(x-bw2/2, y1, bw2, Math.max(1, y2-y1)); });
+  if (rich) { const vmax = Math.max(...data.map(c=>c.v)) || 1, vTop = h - 30, vH = 20;
+    data.forEach((c,i)=>{ const x = i*bw+bw/2, up = c.c>=c.o, bh = Math.max(1, c.v/vmax*vH);
+      ctx.fillStyle = up ? "rgba(47,232,168,.5)" : "rgba(255,92,122,.5)";
+      ctx.fillRect(x-Math.max(1,bw*0.31), vTop+ (vH-bh), Math.max(2, bw*0.62), bh); });
+    ctx.fillStyle = "#5f8a7f"; ctx.font = "9px sans-serif"; ctx.shadowBlur = 0;
+    const tfmt = t => { const d3 = new Date(t); return tf === "1D" ? (d3.getMonth()+1) + "/" + d3.getDate() : String(d3.getHours()).padStart(2,"0") + ":" + String(d3.getMinutes()).padStart(2,"0"); };
+    ctx.fillText(tfmt(data[0].t), 2, h - 4);
+    const mid = data[Math.floor(data.length/2)]; ctx.fillText(tfmt(mid.t), w/2 - 14, h - 4);
+    const last = data[data.length-1]; ctx.fillText(tfmt(last.t), w - 30, h - 4); }
   if (showEntry) { const y = Y(pos.entry); ctx.strokeStyle = isLight() ? "#d99a00" : "#ffcf5c"; ctx.setLineDash([5,4]);
     ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle = isLight() ? "#d99a00" : "#ffcf5c"; ctx.font = "10px sans-serif"; ctx.fillText("开仓 " + fmt(pos.entry), 4, y-4); }
 }
 function drawMini() { drawCandles($("mini"), candles15.slice(-48), true, miniScrub); }
-function drawBig() { drawCandles($("big"), bigCandles, true); }
+function drawBig() { drawCandles($("big"), bigCandles, true, -1, true); }
 
 // ---------- 专家引擎 ----------
 function ma(arr, n, i) { if (i < n-1) return null; let s=0; for (let k=i-n+1;k<=i;k++) s+=arr[k]; return s/n; }
@@ -519,6 +557,7 @@ function expert() {
   const d = derived(), lv = levels(); if (!d || !lv || !candles15.length) return;
   const cl = candles15.map(c=>c.c);
   const t15 = trendOf(candles15);
+  const t1h = trendOf(candles1h.length ? candles1h : candles15);
   const vols = candles15.map(c=>c.v), vr = (vols.slice(-3).reduce((a,b)=>a+b,0)/3) / (vols.slice(-23,-3).reduce((a,b)=>a+b,0)/20 || 1);
   const R = rsi(cl), distR = (lv.R1-mark)/mark*100, distS = (mark-lv.S1)/mark*100;
   let badge, color, bg, reason;
@@ -532,10 +571,10 @@ function expert() {
     reason = "浮盈 " + pct(d.roe) + "，距阻力 " + fmt(lv.R1) + " 还有 " + distR.toFixed(2) + "%，距支撑 " + fmt(lv.S1) + " " + distS.toFixed(2) + "%，结构未破，继续持有观察。"; }
   const b = $("expertbadge"); b.textContent = badge; b.style.color = color; b.style.background = bg;
   $("expertreason").textContent = reason;
-  $("experttrend").textContent = "15m " + t15;
+  $("experttrend").textContent = "15m " + t15 + " / 1H " + t1h;
   $("tpLevels").innerHTML = fmt(lv.R1) + "<br>" + fmt(lv.R2);
   $("defLevels").innerHTML = fmt(lv.S1) + "<br>" + fmt(lv.S2);
-  $("liqCell").innerHTML = fmt(pos.liq,1) + "<br>" + d.safety.toFixed(1) + "%";
+  $("liqCell").innerHTML = fmt(pos.liq) + "<br>" + d.safety.toFixed(1) + "%";
   const q1 = pos.qty*0.3;
   $("plan").innerHTML =
     "<div class='stepline'>① 到 " + fmt(lv.R1) + " 先平 30%（约 " + q1.toFixed(3) + " ETH ≈ " + fmt(q1*lv.R1,0) + " U）</div>" +
@@ -544,15 +583,15 @@ function expert() {
     "<div class='stepline'>防守：跌破 " + fmt(lv.S1) + " 减仓 50%，止损放支撑外侧 0.3%</div>";
   $("scenUp").textContent = "向上突破：15m 收盘站上 " + fmt(lv.R1) + " 且放量才算有效，止损上移至 " + fmt(lv.R1*0.995) + " 继续持有；冲高缩量回落则按假突破处理，执行分批止盈。";
   $("scenDown").textContent = "向下跌破：跌破 " + fmt(lv.S1) + " 先减半仓，跌破 " + fmt(lv.S2) + " 离场观望，不接飞刀。";
-  $("basis").textContent = "15m 趋势" + t15 + "；RSI(14)=" + R.toFixed(0) + "（" + (R>70?"超买":R<30?"超卖":"中性") + "）；量能为近均量 " + vr.toFixed(1) + " 倍（" + (vr<0.7?"缩量":vr>1.3?"放量":"平量") + "）；浮盈 " + pct(d.roe) + "；安全度 " + d.safety.toFixed(1) + "%.";
+  $("basis").textContent = "15m 趋势" + t15 + "、1H 趋势" + t1h + "；RSI(14)=" + R.toFixed(0) + "（" + (R>70?"超买":R<30?"超卖":"中性") + "）；量能为近均量 " + vr.toFixed(1) + " 倍（" + (vr<0.7?"缩量":vr>1.3?"放量":"平量") + "）；浮盈 " + pct(d.roe) + "；安全度 " + d.safety.toFixed(1) + "%.";
   $("expertago").textContent = "更新于 " + new Date().toLocaleTimeString("zh-CN",{hour12:false});
   if (lastBadge && lastBadge !== badge) { $("expertcard").classList.remove("epulse"); void $("expertcard").offsetWidth; $("expertcard").classList.add("epulse"); }
   lastBadge = badge;
 }
 
 // ---------- 交互 ----------
-$("ccyU").onclick = () => { ccy="USDT"; localStorage.setItem("cb_ccy",ccy); if (mark!=null) render(); else renderAssets(); };
-$("ccyC").onclick = () => { ccy="CNY"; localStorage.setItem("cb_ccy",ccy); if (mark!=null) render(); else renderAssets(); };
+$("ccyU").onclick = () => { ccy="USDT"; localStorage.setItem("cb_ccy",ccy); snap = true; if (mark!=null) render(); else renderAssets(); snap = false; };
+$("ccyC").onclick = () => { ccy="CNY"; localStorage.setItem("cb_ccy",ccy); snap = true; if (mark!=null) render(); else renderAssets(); snap = false; };
 $("btnRefresh").onclick = () => { fetchPrice(); fetchAllCandles(); fetchFx(); };
 $("foldbtn").onclick = () => { const f = $("fold"), open = f.style.maxHeight !== "0px" && f.style.maxHeight !== "";
   if (open) { f.style.maxHeight = "0px"; f.style.opacity = "0"; $("foldbtn").textContent = "展开操作方案 ▾"; }
@@ -588,7 +627,7 @@ $("pnl").addEventListener("click", () => { const d = derived(); if (!d) return;
   const host = $("pnl").parentElement, good = d.upnl >= 0, chars = good ? ["✦","+","✧"] : ["✦","−","✧"];
   for (let i = 0; i < 10; i++) { const sp = document.createElement("span"); sp.className = "burst";
     sp.textContent = chars[i % chars.length]; sp.style.left = (25 + Math.random()*45) + "%"; sp.style.top = "26%";
-    sp.style.fontSize = (11 + Math.random()*10) + "px"; sp.style.color = good ? "#c2ff4d" : "#ff7d9c"; host.appendChild(sp);
+    sp.style.fontSize = (11 + Math.random()*10) + "px"; sp.style.color = good ? "#3dffb0" : "#ff7d9c"; host.appendChild(sp);
     const dx = Math.random()*120 - 60, dy = (good ? -1 : 1) * (40 + Math.random()*55);
     const a = sp.animate([{ transform:"translate(0,0)", opacity:1 }, { transform:"translate(" + dx + "px," + dy + "px)", opacity:0 }], { duration: 750 + Math.random()*350, easing:"cubic-bezier(.17,.67,.35,1)" });
     a.onfinish = () => sp.remove(); }
@@ -626,7 +665,7 @@ makeScrub($("mini"), $("miniLbl"), e => { const data = candles15.slice(-48); if 
 window.addEventListener("resize", () => fitAll());
 
 // ---------- 启动 ----------
-fetchPrice(); fetchAllCandles(); fetchFx();
+fetchPrice(); fetchAllCandles(); fetchFx(); backfillSnaps().then(() => { const d0 = derived(); if (d0) drawSpark(d0); });
 setInterval(fetchPrice, 3000);
 setInterval(fetchAllCandles, 10000);
 setInterval(fetchFx, 600000);
