@@ -246,7 +246,7 @@
 </div>
 
 <p style="text-align:center; font-size:11px; color:#54766b; margin-top:16px; line-height:1.7;">
-  独立版 · 行情经 Cloudflare 中转（免 VPN）<br>持仓参数在「编辑」里修改，保存在本机
+  独立版 · 行情来自币安公开数据（免 VPN）<br>持仓参数在「编辑」里修改，保存在本机
 </p>
 
 <!-- 编辑面板 -->
@@ -291,34 +291,23 @@ function setNum(id, v, d=2, prefix="") {
 }
 
 // ---------- 数据拉取 ----------
-const RELAY = "https://okx-relay.chenwd5317.workers.dev";
-const OKX = "https://www.okx.com";
-let base = RELAY;
+const BN = "https://data-api.binance.vision";
 async function fetchJson(u) { const r = await fetch(u); return await r.json(); }
-async function jget(url) {
-  const path = url.slice(OKX.length);
-  let j;
-  try { j = await fetchJson(base + path); }
-  catch (e) { base = (base === RELAY) ? OKX : RELAY; j = await fetchJson(base + path); }
-  if (j.code !== "0") throw new Error(j.msg || "api");
-  return j.data;
-}
 async function fetchPrice() {
   try {
-    const [mp, tk] = await Promise.all([
-      jget(OKX + "/api/v5/public/mark-price?instType=SWAP&instId=ETH-USDT-SWAP"),
-      jget(OKX + "/api/v5/market/ticker?instId=ETH-USDT-SWAP")
-    ]);
-    prevMark = mark; mark = parseFloat(mp[0].markPx); ticker = tk[0];
+    const tk = await fetchJson(BN + "/api/v3/ticker/24hr?symbol=ETHUSDT");
+    prevMark = mark; mark = parseFloat(tk.lastPrice);
+    ticker = { last: tk.lastPrice, open24h: tk.openPrice, high24h: tk.highPrice, low24h: tk.lowPrice };
     lastOk = Date.now();
     $("warnbar").classList.remove("show");
     $("livedot").className = "dot beat"; setTimeout(()=>$("livedot").classList.remove("beat"), 550);
     render();
   } catch(e) { $("warnbar").classList.add("show"); }
 }
+const BARMAP = { "15m": "15m", "1H": "1h", "4H": "4h", "1D": "1d" };
 async function fetchCandles(bar, limit) {
-  const d = await jget(OKX + "/api/v5/market/candles?instId=ETH-USDT-SWAP&bar=" + bar + "&limit=" + limit);
-  return d.map(c => ({ t:+c[0], o:+c[1], h:+c[2], l:+c[3], c:+c[4], v:+c[5] })).reverse();
+  const d = await fetchJson(BN + "/api/v3/klines?symbol=ETHUSDT&interval=" + (BARMAP[bar] || "15m") + "&limit=" + limit);
+  return d.map(c => ({ t:+c[0], o:+c[1], h:+c[2], l:+c[3], c:+c[4], v:+c[5] }));
 }
 async function fetchAllCandles() {
   try {
@@ -514,7 +503,7 @@ $("btnSave").onclick = () => { pos = { entry:+$("fEntry").value||pos.entry, qty:
   margin:+$("fMargin").value||pos.margin, liq:+$("fLiq").value||pos.liq, realized:+$("fReal").value||pos.realized,
   balance:+$("fBal").value||pos.balance, lev:20 };
   localStorage.setItem("cb_pos", JSON.stringify(pos)); $("sheet").classList.remove("open"); render(); expert(); };
-setInterval(() => { const s = Math.max(0, Math.round((Date.now()-lastOk)/1000)); $("ago").textContent = s;
+setInterval(() => { const s = lastOk ? Math.max(0, Math.round((Date.now()-lastOk)/1000)) : 9999; $("ago").textContent = lastOk ? s : "--";
   $("livetxt").textContent = s < 10 ? "实时" : (s < 30 ? "数据延迟" : "连接中断");
   $("livedot").className = "dot" + (s < 10 ? "" : (s < 30 ? " stale" : " dead")); }, 1000);
 
